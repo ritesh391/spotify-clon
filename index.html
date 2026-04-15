@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Web Player: Music for everyone</title>
+    <link rel="icon" href="https://open.spotifycdn.com/cdn/images/favicon32.b64ecc03.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="nav">
+            <div class="nav-option active-nav">
+                <i class="fa-solid fa-house"></i>
+                <a href="#">Home</a>
+            </div>
+            <div class="nav-option" id="search-toggle" onclick="toggleSearch()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <a href="#">Search</a>
+            </div>
+        </div>
+
+        <div class="library">
+            <div class="option">
+                <div class="lib-option nav-option" style="opacity:1;">
+                    <i class="fa-solid fa-book-open" style="font-size:1.25rem;"></i>
+                    <a href="#">Your Library</a>
+                </div>
+                <div class="icons">
+                    <i class="fa-solid fa-plus"></i>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <div class="lib-boxes">
+                <div class="box">
+                    <p class="box-p1">Create Your First Playlist</p>
+                    <p class="box-p2">it's easy we'll help you</p>
+                    <button class="badge">Create Playlist</button>
+                </div>
+                <div class="box">
+                    <p class="box-p1">Let's find some podcasts to follow</p>
+                    <p class="box-p2">We'll keep you updated on new episodes</p>
+                    <button class="badge">Browse podcasts</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <div class="sticky-nav">
+            <div class="sticky-nav-icons">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/left.png" alt="back">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/right.png" alt="forward" class="hide">
+            </div>
+
+            <!-- SEARCH BAR -->
+            <div class="search-bar" id="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="What do you want to play?" oninput="filterCards()">
+                <i class="fa-solid fa-xmark" onclick="clearSearch()"></i>
+            </div>
+
+            <div class="sticky-nav-options">
+                <button class="badge nav-item hide">Explore Premium</button>
+                <button class="badge dark-badge nav-item">
+                    <i class="fa-regular fa-circle-down"></i> Install App
+                </button>
+                <i class="fa-regular fa-user nav-item" style="font-size:1.4rem; cursor:pointer;"></i>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content-area">
+
+            <h2>Recently Played</h2>
+            <div class="cards-container" id="recently-played">
+                <div class="card" onclick="playTrack('Top 50 - Global', 'Global Hits', '')">
+                    <div class="card-img-wrap">
+                        <div class="card-img top50-card">
+                            <span style="font-size:1.4rem;font-weight:900;">Top 50</span>
+                            <span style="font-size:0.55rem;letter-spacing:3px;opacity:0.8;">GLOBAL</span>
+                        </div>
+                        <button class="hover-play"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Top 50 - Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+            </div>
+
+            <h2>Trending now near you</h2>
+            <div class="cards-container" id="trending">
+                <div class="card" onclick="playTrack('Mahiye Jinna Sohna', 'Satinder Sartaaj', '')">
+                    <div class="card-img-wrap">
+                        <img src="assests/card2img.jpeg" class="card-img">
+                        <button class="hover-play"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Mahiye Jinna Sohna</p>
+                    <p class="card-info">Top 50 - Global</p>
+                </div>
+                <div class="card" onclick="playTrack('Mere Paas Tum Ho', 'Rahat Fateh Ali Khan', '')">
+                    <div class="card-img-wrap">
+                        <img src="assests/card3img.jpeg" class="card-img">
+                        <button class="hover-play"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Mere Paas Tum Ho</p>
+                    <p class="card-info">Top 50 - Global</p>
+                </div>
+                <div class="card" onclick="playTrack('Naam Ready', 'Artist', '')">
+                    <div class="card-img-wrap">
+                        <img src="assests/card4img.jpeg" class="card-img">
+                        <button class="hover-play"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Naam Ready</p>
+                    <p class="card-info">Top 50 - Global</p>
+                </div>
+                <div class="card" onclick="playTrack('Mere Paas Tum Ho', 'Rahat Fateh Ali Khan', '')">
+                    <div class="card-img-wrap">
+                        <img src="assests/card3img.jpeg" class="card-img">
+                        <button class="hover-play"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Mere Paas Tum Ho</p>
+                    <p class="card-info">Top 50 - Global</p>
+                </div>
+                <div class="card" onclick="playTrack('Naam Ready', 'Artist', '')">
+                    <div class="card-img-wrap">
+                        <img src="assests/card4img.jpeg" class="card-img">
+                        <button class="hover-play"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Naam Ready</p>
+                    <p class="card-info">Top 50 - Global</p>
+                </div>
+            </div>
+
+            <h2>Featured Charts</h2>
+            <div class="cards-container" id="featured">
+                <div class="card" onclick="playTrack('Top 50 - Global', 'Global Hits', '')">
+                    <div class="card-img-wrap">
+                        <img src="assests/card5img.jpeg" class="card-img">
+                        <button class="hover-play"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Top 50 - Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+                <div class="card" onclick="playTrack('Top Songs - India', 'Various Artists', '')">
+                    <div class="card-img-wrap">
+                        <img src="assests/card6img.jpeg" class="card-img">
+                        <button class="hover-play"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Top Songs - India</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+                <div class="card" onclick="playTrack('Top 50 - Global', 'Global Hits', '')">
+                    <div class="card-img-wrap">
+                        <img src="assests/card1img.jpeg" class="card-img">
+                        <button class="hover-play"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Top 50 - Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="music-player">
+    <div class="player-left">
+        <div class="player-thumb" id="player-thumb">
+            <span style="font-size:7px;font-weight:900;">Top 50</span>
+            <span style="font-size:5px;letter-spacing:1px;">GLOBAL</span>
+        </div>
+        <div class="player-track">
+            <span class="player-track-name" id="player-name">Top 50 - Global</span>
+            <span class="player-track-artist" id="player-artist">Global Hits</span>
+        </div>
+        <div class="player-left-icons">
+            <i class="fa-solid fa-volume-high"></i>
+            <i class="fa-regular fa-comment"></i>
+        </div>
+    </div>
+
+    <div class="player-center">
+        <div class="player-controls">
+            <i class="fa-solid fa-shuffle" id="shuffle-btn" onclick="toggleShuffle()"></i>
+            <i class="fa-solid fa-backward-step" onclick="prevTrack()"></i>
+            <button class="play-btn" id="play-btn" onclick="togglePlay()">
+                <i class="fa-solid fa-play" id="play-icon"></i>
+            </button>
+            <i class="fa-solid fa-forward-step" onclick="nextTrack()"></i>
+            <i class="fa-solid fa-repeat" id="repeat-btn" onclick="toggleRepeat()"></i>
+        </div>
+        <div class="progress-row">
+            <span class="time" id="current-time">0:00</span>
+            <div class="progress-bar" id="progress-bar" onclick="seekAudio(event)">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="time" id="total-time">0:00</span>
+        </div>
+    </div>
+
+    <div class="player-right">
+        <i class="fa-solid fa-volume-low" id="vol-icon" onclick="toggleMute()"></i>
+        <div class="vol-bar" onclick="setVolume(event)">
+            <div class="vol-fill" id="vol-fill"></div>
+        </div>
+    </div>
+</div>
+
+<audio id="audio-player"></audio>
+
+<script>
+    function toggleSearch() {
+        const bar = document.getElementById('search-bar');
+        bar.classList.toggle('search-visible');
+        if (bar.classList.contains('search-visible')) {
+            document.getElementById('search-input').focus();
+        }
+    }
+
+    function clearSearch() {
+        document.getElementById('search-input').value = '';
+        filterCards();
+    }
+
+    function filterCards() {
+        const query = document.getElementById('search-input').value.toLowerCase();
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            const title = card.querySelector('.card-title').textContent.toLowerCase();
+            const info  = card.querySelector('.card-info').textContent.toLowerCase();
+            card.style.display = (title.includes(query) || info.includes(query)) ? 'block' : 'none';
+        });
+    }
+
+    const audio = document.getElementById('audio-player');
+    let isPlaying = false;
+    let isShuffle = false;
+    let isRepeat  = false;
+    let isMuted   = false;
+
+    function playTrack(name, artist, src) {
+        document.getElementById('player-name').textContent   = name;
+        document.getElementById('player-artist').textContent = artist;
+        if (src) {
+            audio.src = src;
+            audio.play();
+            setPlayIcon(true);
+        } else {
+            setPlayIcon(false);
+        }
+    }
+
+    function togglePlay() {
+        if (audio.src && audio.src !== window.location.href) {
+            if (isPlaying) { audio.pause(); setPlayIcon(false); }
+            else           { audio.play();  setPlayIcon(true);  }
+        }
+    }
+
+    function setPlayIcon(playing) {
+        isPlaying = playing;
+        const icon = document.getElementById('play-icon');
+        icon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+    }
+
+    function toggleShuffle() {
+        isShuffle = !isShuffle;
+        document.getElementById('shuffle-btn').style.color = isShuffle ? '#1db954' : '';
+    }
+
+    function toggleRepeat() {
+        isRepeat = !isRepeat;
+        document.getElementById('repeat-btn').style.color = isRepeat ? '#1db954' : '';
+        audio.loop = isRepeat;
+    }
+
+    function toggleMute() {
+        isMuted = !isMuted;
+        audio.muted = isMuted;
+        document.getElementById('vol-icon').className = isMuted
+            ? 'fa-solid fa-volume-xmark'
+            : 'fa-solid fa-volume-low';
+        document.getElementById('vol-fill').style.width = isMuted ? '0%' : '70%';
+    }
+
+    function prevTrack() { audio.currentTime = 0; }
+    function nextTrack() { audio.currentTime = audio.duration || 0; }
+
+    audio.addEventListener('timeupdate', () => {
+        if (!audio.duration) return;
+        const pct = (audio.currentTime / audio.duration) * 100;
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('current-time').textContent = formatTime(audio.currentTime);
+        document.getElementById('total-time').textContent   = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('ended', () => setPlayIcon(false));
+
+    function seekAudio(e) {
+        if (!audio.duration) return;
+        const bar  = document.getElementById('progress-bar');
+        const rect = bar.getBoundingClientRect();
+        const pct  = (e.clientX - rect.left) / rect.width;
+        audio.currentTime = pct * audio.duration;
+    }
+
+    function setVolume(e) {
+        const bar  = document.querySelector('.vol-bar');
+        const rect = bar.getBoundingClientRect();
+        const pct  = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+        audio.volume = pct;
+        document.getElementById('vol-fill').style.width = (pct * 100) + '%';
+    }
+
+    function formatTime(s) {
+        const m = Math.floor(s / 60);
+        const sec = Math.floor(s % 60).toString().padStart(2, '0');
+        return `${m}:${sec}`;
+    }
+</script>
+
+</body>
+</html>
